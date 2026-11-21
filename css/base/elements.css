@@ -116,3 +116,46 @@ input:is([type='checkbox'], [type='radio']) {
     inline-size: 1.1rem;
     block-size: 1.1rem;
 }
+
+/* Form layout: each field is a <p> holding a label and its control.
+   Element selectors only, so any form on the site picks this up. */
+form {
+    display: grid;
+    gap: var(--spacing-lg);
+    max-inline-size: 36rem;
+    margin-inline: auto;
+    padding: var(--spacing-xl);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+
+    p {
+        display: grid;
+        gap: var(--spacing-xs);
+
+        /* Checkbox row: box and label side by side */
+        &:has(input[type='checkbox']) {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        /* Submit button sits at the end of the row */
+        &:has(button) {
+            justify-items: end;
+        }
+    }
+
+    label {
+        margin: 0;
+    }
+
+    small {
+        color: var(--color-text-muted);
+    }
+}
+
+input[type='checkbox'] + label {
+    font-weight: 400;
+}

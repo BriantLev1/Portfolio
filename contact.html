@@ -4,13 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Briant Woolley - Contact</title>
-    <script src="../../js/theme-preference.js"></script>
-    <link rel="stylesheet" href="../../css/main.css">
-    <link rel="stylesheet" href="contact-form.css">
+    <script src="js/theme-preference.js"></script>
+    <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
     <div class="site-bar">
-        <a href="../../index.html">&larr; Home</a>
+        <a href="index.html">&larr; Home</a>
         <details class="theme-menu">
             <summary class="theme-control">
                 <span class="visually-hidden">Color scheme</span>
@@ -41,36 +40,36 @@
     </header>
 
     <main>
-        <form class="contact-form" action="#" method="post">
-            <div class="field">
+        <form action="#" method="post">
+            <p>
                 <label for="name">Name</label>
                 <input id="name" name="name" type="text" autocomplete="name" required>
-            </div>
+            </p>
 
-            <div class="field">
+            <p>
                 <label for="email">Email</label>
                 <input id="email" name="email" type="email" autocomplete="email" required>
-            </div>
+            </p>
 
-            <div class="field">
+            <p>
                 <label for="message">Message</label>
                 <textarea id="message" name="message" required aria-describedby="message-hint"></textarea>
-                <p class="hint" id="message-hint">The box grows as you type in browsers that support it.</p>
-            </div>
+                <small id="message-hint">The box grows as you type in browsers that support it.</small>
+            </p>
 
-            <div class="checkbox-row">
+            <p>
                 <input id="updates" name="updates" type="checkbox">
                 <label for="updates">Send me updates about new projects</label>
-            </div>
+            </p>
 
-            <div class="form-actions">
+            <p>
                 <button type="submit">Send message</button>
-            </div>
+            </p>
         </form>
     </main>
 
     <footer class="board-footer">
-        <p>&copy; 2026 Briant Woolley &middot; <a href="../resume/resume.html">View my resume</a></p>
+        <p>&copy; 2026 Briant Woolley &middot; <a href="resume.html">View my resume</a></p>
     </footer>
 </body>
 </html>
