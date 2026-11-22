@@ -155,16 +155,18 @@
         color: light-dark(#14161c, #f2f3f7);
         background: light-dark(rgb(255 255 255 / 0.4), rgb(20 22 30 / 0.45));
         border: 1px solid light-dark(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.15));
-        backdrop-filter: blur(14px) saturate(160%);
+        /* Prefixed first, standard last. Lightning CSS keeps only the first of the two
+           when the standard property comes before the prefixed one. */
         -webkit-backdrop-filter: blur(14px) saturate(160%);
+        backdrop-filter: blur(14px) saturate(160%);
         box-shadow: var(--shadow-md);
     }
 
     /* Reduced motion: drop the blur, use a solid, readable surface */
     @media (prefers-reduced-motion: reduce) {
         .glass-panel {
-            backdrop-filter: none;
             -webkit-backdrop-filter: none;
+            backdrop-filter: none;
             background: light-dark(rgb(255 255 255 / 0.95), rgb(24 26 34 / 0.95));
         }
 
@@ -191,8 +193,13 @@
     }
 
     /* The SVGs are black strokes loaded via <img>, so flip them in dark mode */
+    /* Follows the theme toggle: dark chosen, or system chosen with a dark OS */
+    html:has(input[name='theme-preference'][value='dark']:checked) & .icon-row {
+        --icon-invert: invert(1);
+    }
+
     @media (prefers-color-scheme: dark) {
-        :root:not([data-theme='light']) .icon-row {
+        html:has(input[name='theme-preference'][value='system']:checked) & .icon-row {
             --icon-invert: invert(1);
         }
     }

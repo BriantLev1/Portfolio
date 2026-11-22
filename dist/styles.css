@@ -599,7 +599,7 @@
         & .glass-panel {
             z-index: 1;
             color: light-dark(#14161c, #f2f3f7);
-            -webkit-backdrop-filter: blur(14px) saturate(160%);
+            backdrop-filter: blur(14px) saturate(160%);
             max-width: 36rem;
             box-shadow: var(--shadow-md);
             background: light-dark(#fff6, #14161e73);
@@ -610,7 +610,7 @@
         }
         @media (prefers-reduced-motion: reduce) {
             & .glass-panel {
-                -webkit-backdrop-filter: none;
+                backdrop-filter: none;
                 background: light-dark(#fffffff2, #181a22f2);
             }
             & .card,
