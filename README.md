@@ -24,6 +24,7 @@ every push to main.
 - [Sticky Positioning](unit-4/advanced/sticky-demo.html)
 - [Resume and Print Stylesheet](resume.html)
 - [Contact Form](contact.html)
+- [Interpolate Size](unit-5/interpolate-size/interpolate-size.html) (my `interpolate-size` choose topic)
 
 ## Dark Mode
 
@@ -157,6 +158,10 @@ Portfolio/
 │       ├── editorial.css
 │       ├── cards.html        # Responsive card grid (auto-fit, display: contents)
 │       └── cards.css
+├── unit-5/
+│   └── interpolate-size/     # Unit 5 choose topic: animating height to auto
+│       ├── interpolate-size.html  # Animated accordion (native details and summary)
+│       └── interpolate-size.css
 ├── resume.html               # Resume page (prints cleanly to PDF)
 ├── contact.html              # Contact form page (stub, does not submit)
 ├── index.html                # Homepage
@@ -217,6 +222,41 @@ Both pages sit at the repo root and load only `css/main.css`.
   `field-sizing: content` with `min-block-size` and `max-block-size`, so it grows with its text
   in Chrome, Edge, and Safari 26.2+ and stays a normal resizable textarea elsewhere. The form
   does not submit anywhere.
+
+### Choose topic: `interpolate-size`
+
+The page in `unit-5/interpolate-size/` is standalone, like the demos in `unit-4/advanced/`.
+It loads only its own stylesheet, so it does not use the shared tokens or follow the theme
+toggle. It does follow the visitor's system light or dark setting through
+`prefers-color-scheme`.
+
+Animating an element from a fixed height to `auto` has never worked in CSS, because
+`auto` is not a number until layout runs, so the browser has no midpoint to calculate.
+`interpolate-size: allow-keywords` lets the browser resolve keywords like `auto`,
+`min-content`, and `max-content` to concrete values before interpolating.
+
+- **Opt-in:** `interpolate-size: allow-keywords` is set once on `:root`. The property is
+  inherited, so every element on the page gets the behavior.
+- **Markup:** four native `<details>` and `<summary>` disclosures, each with a `.panel`
+  wrapper around the expandable content. The browser handles the open state, so no
+  JavaScript is needed to open or close anything.
+- **Animation:** `.panel` starts at `height: 0` with `overflow: hidden` and
+  `transition: height 0.35s ease`. `details[open] .panel` sets `height: auto`. The
+  `overflow: hidden` is required to clip the content while the panel is growing.
+- **Reduced motion:** a `prefers-reduced-motion: reduce` block sets `transition: none` on
+  the panel and on the plus/close icon, so visitors who ask for less motion get an
+  instant open.
+- **Progressive enhancement:** in browsers without support (Firefox and Safari at the time
+  of writing), the accordion still opens and closes instantly. Chrome and Edge 129 and
+  later get the smooth animation.
+- **Optional fallback:** a small script in the page checks
+  `CSS.supports('interpolate-size', 'allow-keywords')`. Only when it returns false, it
+  measures each panel's `scrollHeight` on toggle and sets an explicit pixel height, so
+  older browsers can animate too. Wrapping it in `CSS.supports()` keeps it from
+  conflicting with `height: auto` in browsers that support the property. The same check
+  fills in a small status label at the top of the page so it is clear which path is running.
+- **Known limitation:** the opening animation is smooth, but because `<details>` hides its
+  content as soon as `open` is removed, closing can still snap shut in some browsers.
 
 ### Token audit
 

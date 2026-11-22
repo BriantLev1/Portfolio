@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>interpolate-size Accordion Demo</title>
+  <link rel="stylesheet" href="interpolate-size.css">
+</head>
+<body>
+  <main>
+    <h1>Animating height: auto</h1>
+    <p class="lede">A pure CSS accordion built on native <code>&lt;details&gt;</code> and <code>interpolate-size</code>.</p>
+    <div id="status" class="status">Checking browser support…</div>
+
+    <details>
+      <summary>Why couldn’t auto be animated?</summary>
+      <div class="panel">
+        <p>Transitions need two concrete numbers to interpolate between. The keyword <code>auto</code> isn’t a number until layout runs, so going from <code>height: 0</code> to <code>height: auto</code> gave the browser no midpoint, and the element simply jumped to its final size.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>What does interpolate-size do?</summary>
+      <div class="panel">
+        <p>Setting <code>interpolate-size: allow-keywords</code> on <code>:root</code> lets the browser resolve keywords like <code>auto</code>, <code>min-content</code>, and <code>max-content</code> to concrete values before interpolating. Because the property is inherited, one declaration opts in the whole page.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>What happens in unsupported browsers?</summary>
+      <div class="panel">
+        <p>Nothing breaks. Native <code>&lt;details&gt;</code> still opens and closes, just instantly, with no animation. The effect is a progressive enhancement: Chrome and Edge 129+ get the smooth transition, while Firefox and Safari get the same working accordion without it.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Is any JavaScript required?</summary>
+      <div class="panel">
+        <p>No. The browser tracks the open state through the <code>open</code> attribute, and CSS handles the visuals. The only script on this page is an optional fallback that runs when <code>CSS.supports()</code> says the property is missing, so older browsers can animate too.</p>
+      </div>
+    </details>
+
+    <p class="note">Try it with reduced motion enabled in your OS settings: the transition switches off entirely.</p>
+  </main>
+
+  <script>
+    const supported = CSS.supports('interpolate-size', 'allow-keywords');
+    const status = document.getElementById('status');
+    status.textContent = supported
+      ? 'interpolate-size: supported ✓'
+      : 'interpolate-size: not supported (instant open)';
+    status.className = 'status ' + (supported ? 'ok' : 'no');
+
+    if (!supported) {
+      document.querySelectorAll('details').forEach((details) => {
+        const panel = details.querySelector('.panel');
+        details.addEventListener('toggle', () => {
+          panel.style.height = details.open ? panel.scrollHeight + 'px' : '0';
+        });
+      });
+    }
+  </script>
+</body>
+</html>

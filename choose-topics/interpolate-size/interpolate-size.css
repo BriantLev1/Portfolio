@@ -1,0 +1,114 @@
+:root {
+  interpolate-size: allow-keywords;
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --text: #1d1b18;
+  --muted: #6b665e;
+  --accent: #c2410c;
+  --border: #e3dfd6;
+  box-sizing: border-box;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17150f;
+    --surface: #221f18;
+    --text: #f1ede4;
+    --muted: #a29b8c;
+    --accent: #fb923c;
+    --border: #38342a;
+    color-scheme: dark;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.6;
+}
+
+main {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 48px 20px 64px;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  line-height: 1.15;
+  margin: 0 0 8px;
+}
+
+.lede { color: var(--muted); margin: 0 0 20px; }
+
+.status {
+  display: inline-block;
+  font: 600 0.8rem/1 ui-monospace, Menlo, Consolas, monospace;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  margin-bottom: 28px;
+}
+.status.ok { color: #15803d; }
+.status.no { color: var(--accent); }
+@media (prefers-color-scheme: dark) {
+  .status.ok { color: #4ade80; }
+}
+
+/* Accordion */
+details {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+summary {
+  cursor: pointer;
+  padding: 18px 20px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: "+";
+  font: 400 1.6rem/1 ui-monospace, Menlo, monospace;
+  color: var(--accent);
+  transition: transform 0.35s ease;
+}
+details[open] summary::after { transform: rotate(45deg); }
+summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+  border-radius: 12px;
+}
+
+/* The height animation */
+.panel {
+  height: 0;
+  overflow: hidden;
+  transition: height 0.35s ease;
+}
+details[open] .panel { height: auto; }
+.panel p { margin: 0; padding: 0 20px 20px; color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  summary::after {
+    transition: none;
+  }
+}
+
+.note { margin-top: 28px; font-size: 0.9rem; color: var(--muted); }
