@@ -25,6 +25,7 @@ every push to main.
 - [Resume and Print Stylesheet](resume.html)
 - [Contact Form](contact.html)
 - [Interpolate Size](unit-5/interpolate-size/interpolate-size.html) (my `interpolate-size` choose topic)
+- [Animation Choreography](choose-topics/choreography/index.html) (my animation choreography and custom easing choose topic)
 
 ## Dark Mode
 
@@ -162,6 +163,10 @@ Portfolio/
 │   └── interpolate-size/     # Unit 5 choose topic: animating height to auto
 │       ├── interpolate-size.html  # Animated accordion (native details and summary)
 │       └── interpolate-size.css
+├── unit-6/
+│   └── choreography/         # Unit 6 choose topic: stagger, crossfade, custom easing
+│       ├── index.html        # Fish market catch cards (stagger + skeleton crossfade)
+│       └── choreography.css
 ├── resume.html               # Resume page (prints cleanly to PDF)
 ├── contact.html              # Contact form page (stub, does not submit)
 ├── index.html                # Homepage
@@ -277,6 +282,49 @@ I searched for each custom property in `colors.css` and `variables.css` and chec
 - **Fixed bug:** `variables.css` set `color-scheme: light dark`, which overrode `colors.css`
   and broke the Light option of the theme toggle. Only `colors.css` sets `color-scheme` now.
 
+## Unit 6: Animation Choreography and Custom Easing
+
+### Choose topic: choreography
+
+The page in `unit-6/choreography/` is standalone, like the demos in `unit-4/advanced/`
+and `unit-5/interpolate-size/`. It loads only its own stylesheet, so it does not use the
+shared tokens or follow the theme toggle. Choreography is about the timing relationships
+between animations: six cards appearing at once feel like a page load, while six cards
+appearing 60ms apart feel like the interface is presenting them.
+
+- **Stagger with `--index`:** each card has an inline `style="--index: N"`, and one rule
+  computes the delay, so adding a card needs no new CSS. A small script sets `--index`
+  from DOM order as a backup if it is missing.
+
+```css
+.card {
+  animation: slide-up 400ms var(--ease-enter) both;
+  animation-delay: calc(var(--index, 0) * 60ms);
+}
+```
+
+- **Stagger size:** 60ms is 15% of the 400ms duration, inside the 20 to 30 percent
+  guideline, and the total stagger across six cards is 300ms, well under one second.
+- **`animation-fill-mode: both`:** cards are invisible during their delay and stay visible
+  after the animation ends. Without it, a delayed card would show, vanish, then fade in.
+- **Skeleton to content crossfade:** each card holds a skeleton and its real content in the
+  same grid cell (`grid-area: 1 / 1`). Adding `is-loaded` to the list runs a staggered
+  fade-out on the skeleton and a staggered fade-in on the content, which starts 150ms later
+  so the skeleton begins leaving first. The demo simulates a data fetch with a 1.4 second
+  timer, and the "Reload the catch" button replays the whole sequence.
+- **Custom easing:** two `cubic-bezier()` curves are stored as tokens on `:root`:
+  - `--ease-enter: cubic-bezier(0.16, 1, 0.3, 1)` (Considered Enter) starts fast and
+    brakes hard to a precise stop. It drives the card entrance and the content fade-in.
+  - `--ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1)` (Spring) has a y2 above 1, so it
+    overshoots and settles. It pops the "Just in" badges and is not used on exits.
+- **Reduced motion:** a `prefers-reduced-motion: reduce` block removes every animation and
+  leaves each element in its finished state, with the skeletons hidden and the content
+  visible, so the layout is complete without motion.
+- **Accessibility:** the list sets `aria-busy` while loading, and a `role="status"` line
+  announces when the catch has loaded. The skeleton bars are `aria-hidden`.
+- **Fonts:** headings use Bricolage Grotesque and body text uses Karla, loaded from Google
+  Fonts, with system fonts as the fallback.
+  
 ## CSS Architecture
 
 The CSS follows a layered, token-first architecture. `css/main.css` is the single

@@ -1,0 +1,174 @@
+:root {
+  --ink: #10272d;
+  --fog: #e6eeef;
+  --panel: #f6f9f9;
+  --line: #b9cbce;
+  --buoy: #e8590c;
+  --skeleton: #d3e0e2;
+
+  /* Considered Enter: starts fast, brakes hard, stops precisely.
+     Cards arrive like crates set down on a dock: confident, no drifting. */
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Spring: y2 above 1 overshoots then settles.
+     Gives the "Just in" badge a little elastic pop, like a buoy bobbing up. */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fog);
+  color: var(--ink);
+  font-family: "Karla", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+.page {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 4rem;
+}
+
+.masthead { margin-bottom: 2.5rem; max-width: 36rem; }
+.masthead h1 {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.75rem;
+}
+.masthead p { margin: 0 0 1.25rem; font-size: 1.1rem; }
+
+.reload {
+  font: inherit;
+  font-weight: 600;
+  color: var(--fog);
+  background: var(--ink);
+  border: 0;
+  border-radius: 4px;
+  padding: 0.65rem 1.1rem;
+  cursor: pointer;
+}
+.reload:hover { background: #1d4550; }
+.reload:focus-visible,
+.reload:active { outline: 3px solid var(--buoy); outline-offset: 3px; }
+
+/* ---------- Layout ---------- */
+.catch {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1rem;
+}
+
+/* ---------- Staggered entrance ----------
+   --index is set inline on each card; delay = index x 60ms.
+   Total stagger is 5 x 60 = 300ms, well under one second, and 60ms is
+   15% of the 400ms duration, inside the 20 to 30 percent guideline.
+   fill-mode "both": invisible during the delay, visible after the end. */
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1.1rem 1.1rem 1.25rem;
+  min-height: 9.5rem;
+  animation: slide-up 400ms var(--ease-enter) both;
+  animation-delay: calc(var(--index, 0) * 60ms);
+}
+
+/* ---------- Skeleton to content crossfade ---------- */
+.skeleton-wrapper { display: grid; }
+.skeleton,
+.content { grid-area: 1 / 1; }
+
+.skeleton { display: grid; align-content: start; gap: 0.7rem; padding-top: 0.3rem; }
+.bar { display: block; height: 0.9rem; border-radius: 3px; background: var(--skeleton); }
+.bar:first-child { height: 1.4rem; }
+.w40 { width: 40%; }
+.w60 { width: 60%; }
+.w80 { width: 80%; }
+
+/* Content stays hidden until the list is loaded. */
+.content { opacity: 0; }
+
+@keyframes fade-out {
+  to { opacity: 0; }
+}
+@keyframes content-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.is-loaded .skeleton {
+  animation: fade-out 300ms ease-in forwards;
+  animation-delay: calc(var(--index, 0) * 80ms);
+}
+.is-loaded .content {
+  animation: content-in 400ms var(--ease-enter) both;
+  /* The 150ms offset lets the skeleton start fading before content appears. */
+  animation-delay: calc(var(--index, 0) * 80ms + 150ms);
+}
+
+/* ---------- Card content ---------- */
+.content { position: relative; }
+.content h2 {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  margin: 0 0 0.35rem;
+  padding-right: 4.5rem;
+}
+.price { margin: 0 0 0.6rem; font-weight: 600; font-size: 1.1rem; }
+.meta { margin: 0; font-size: 0.95rem; color: #3d5a62; }
+
+.badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: var(--buoy);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.5); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.is-loaded .badge {
+  animation: pop-in 350ms var(--ease-spring) both;
+  /* Pops just after its card's content has landed. */
+  animation-delay: calc(var(--index, 0) * 80ms + 450ms);
+}
+
+.status { margin-top: 1.5rem; font-size: 0.95rem; color: #3d5a62; }
+
+/* ---------- Reduced motion ----------
+   Remove every animation and leave all items in their finished state. */
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  .skeleton { opacity: 1; }
+  .is-loaded .skeleton { opacity: 0; animation: none; }
+  .is-loaded .content,
+  .is-loaded .badge {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}

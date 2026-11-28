@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pier 9 Fish Market: Today's Catch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="choreography.css">
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <h1>Today's catch at Pier 9</h1>
+      <p>Boats unload from 5 a.m. Prices update as the tide board does.</p>
+      <button class="reload" id="reload" type="button">Reload the catch</button>
+    </header>
+
+    <ul class="catch" id="catch" aria-busy="true">
+      <li class="card" style="--index: 0">
+        <div class="skeleton-wrapper">
+          <div class="skeleton" aria-hidden="true"><i class="bar w60"></i><i class="bar w40"></i><i class="bar w80"></i></div>
+          <div class="content">
+            <h2>Dungeness crab</h2>
+            <p class="price">$9.50 per lb</p>
+            <p class="meta">Boat Marguerite, landed 5:10 a.m.</p>
+            <span class="badge">Just in</span>
+          </div>
+        </div>
+      </li>
+      <li class="card" style="--index: 1">
+        <div class="skeleton-wrapper">
+          <div class="skeleton" aria-hidden="true"><i class="bar w60"></i><i class="bar w40"></i><i class="bar w80"></i></div>
+          <div class="content">
+            <h2>Pacific halibut</h2>
+            <p class="price">$18.00 per lb</p>
+            <p class="meta">Boat Two Brothers, landed 5:40 a.m.</p>
+          </div>
+        </div>
+      </li>
+      <li class="card" style="--index: 2">
+        <div class="skeleton-wrapper">
+          <div class="skeleton" aria-hidden="true"><i class="bar w60"></i><i class="bar w40"></i><i class="bar w80"></i></div>
+          <div class="content">
+            <h2>Sockeye salmon</h2>
+            <p class="price">$14.25 per lb</p>
+            <p class="meta">Boat Ingrid K, landed 6:05 a.m.</p>
+            <span class="badge">Just in</span>
+          </div>
+        </div>
+      </li>
+      <li class="card" style="--index: 3">
+        <div class="skeleton-wrapper">
+          <div class="skeleton" aria-hidden="true"><i class="bar w60"></i><i class="bar w40"></i><i class="bar w80"></i></div>
+          <div class="content">
+            <h2>Black cod</h2>
+            <p class="price">$16.75 per lb</p>
+            <p class="meta">Boat Two Brothers, landed 5:40 a.m.</p>
+          </div>
+        </div>
+      </li>
+      <li class="card" style="--index: 4">
+        <div class="skeleton-wrapper">
+          <div class="skeleton" aria-hidden="true"><i class="bar w60"></i><i class="bar w40"></i><i class="bar w80"></i></div>
+          <div class="content">
+            <h2>Spot prawns</h2>
+            <p class="price">$22.00 per lb</p>
+            <p class="meta">Boat Marguerite, landed 5:10 a.m.</p>
+          </div>
+        </div>
+      </li>
+      <li class="card" style="--index: 5">
+        <div class="skeleton-wrapper">
+          <div class="skeleton" aria-hidden="true"><i class="bar w60"></i><i class="bar w40"></i><i class="bar w80"></i></div>
+          <div class="content">
+            <h2>Pink scallops</h2>
+            <p class="price">$12.00 per lb</p>
+            <p class="meta">Boat Ingrid K, landed 6:05 a.m.</p>
+          </div>
+        </div>
+      </li>
+    </ul>
+    <p class="status" id="status" role="status">Loading today's catch…</p>
+  </main>
+
+  <script>
+    const list = document.getElementById('catch');
+    const cards = list.querySelectorAll('.card');
+    const status = document.getElementById('status');
+    let timer;
+
+    // Backup for static markup: set --index from DOM order if it is missing.
+    cards.forEach((card, i) => {
+      if (!card.style.getPropertyValue('--index')) card.style.setProperty('--index', i);
+    });
+
+    function play() {
+      clearTimeout(timer);
+      list.classList.remove('is-loaded');
+      list.setAttribute('aria-busy', 'true');
+      status.textContent = "Loading today's catch…";
+
+      // Restart the entrance animation on every card.
+      cards.forEach(c => { c.style.animation = 'none'; });
+      void list.offsetWidth; // force reflow
+      cards.forEach(c => { c.style.animation = ''; });
+
+      // Pretend the data takes a moment, then crossfade skeleton to content.
+      timer = setTimeout(() => {
+        list.classList.add('is-loaded');
+        list.setAttribute('aria-busy', 'false');
+        status.textContent = "Today's catch is loaded.";
+      }, 1400);
+    }
+
+    document.getElementById('reload').addEventListener('click', play);
+    play();
+  </script>
+</body>
+</html>
