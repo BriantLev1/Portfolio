@@ -26,6 +26,7 @@ every push to main.
 - [Contact Form](contact.html)
 - [Interpolate Size](unit-5/interpolate-size/interpolate-size.html) (my `interpolate-size` choose topic)
 - [Animation Choreography](choose-topics/choreography/index.html) (my animation choreography and custom easing choose topic)
+- [Meaningful Motion](unit-6/motion/index.html) (also applies my animation choreography and custom easing choose topic)
 
 ## Dark Mode
 
@@ -164,9 +165,12 @@ Portfolio/
 │       ├── interpolate-size.html  # Animated accordion (native details and summary)
 │       └── interpolate-size.css
 ├── unit-6/
-│   └── choreography/         # Unit 6 choose topic: stagger, crossfade, custom easing
-│       ├── index.html        # Fish market catch cards (stagger + skeleton crossfade)
-│       └── choreography.css
+│   ├── choreography/         # Unit 6 choose topic: stagger, crossfade, custom easing
+│   │   ├── index.html        # Fish market catch cards (stagger + skeleton crossfade)
+│   │   └── choreography.css
+│   └── motion/               # Unit 6 assignment: transitions, keyframes, reduced motion
+│       ├── index.html        # Activity dashboard (provided markup, unmodified)
+│       └── motion.css        # All motion CSS for the page
 ├── resume.html               # Resume page (prints cleanly to PDF)
 ├── contact.html              # Contact form page (stub, does not submit)
 ├── index.html                # Homepage
@@ -324,6 +328,40 @@ appearing 60ms apart feel like the interface is presenting them.
   announces when the catch has loaded. The skeleton bars are `aria-hidden`.
 - **Fonts:** headings use Bricolage Grotesque and body text uses Karla, loaded from Google
   Fonts, with system fonts as the fallback.
+
+## Unit 6: Meaningful Motion with Reduced-Motion Support
+
+The page in `unit-6/motion/` links to the shared `css/main.css` for tokens and base styles,
+and to its own `motion.css` for every motion rule. The HTML is the provided markup, unchanged.
+
+- **Transitions:** every transition names its properties explicitly, and `transition: all`
+  is not used anywhere. Motion scales with visual weight: the primary button lifts, scales,
+  and springs; the secondary button lifts slightly; the ghost button only tints its
+  background. Nav links get a quiet curve, while `.nav-cta` gets a livelier one.
+- **Forward and reverse timing:** the base rule holds the slower "leave" transition and the
+  `:hover` / `:focus-visible` rule overrides it with a faster "enter" transition, so
+  elements respond quickly and settle back gently.
+- **Cards:** `.card` lifts with a shadow and border change, and `.card-link` transitions
+  independently with a small nudge to the right.
+- **Status badge keyframes:** `badge-pulse` animates only `transform` and `opacity`, loops
+  with `animation-iteration-count: infinite`, and uses `animation-direction: alternate` so
+  it reverses smoothly. It is a slow breathing pulse that signals "live" without drawing
+  alarm.
+- **Reduced motion:** all transitions and keyframes live inside
+  `@media (prefers-reduced-motion: no-preference)`, and I use that one approach throughout
+  the file. Hover and focus color changes sit outside the block, so they still happen
+  instantly. With reduced motion, the badge gets a static green ring (`box-shadow`) so it
+  still reads as active, rather than being left with nothing.
+- **Choose topic (choreography and custom easing):** the badge uses a custom
+  `cubic-bezier(0.45, 0.05, 0.55, 0.95)` curve instead of `ease-in-out`, and the cards
+  enter with `:nth-child()` delays in 80ms steps. Four easing tokens are defined on `:root`
+  inside the motion block.
+- **`animation-fill-mode: backwards`:** the card entrance uses `backwards` instead of
+  `both`. With `both`, the final keyframe's `transform` would stay locked in and block the
+  hover lift.
+- **Testing:** verified in Chrome DevTools, Rendering panel, with "Emulate CSS media feature
+  prefers-reduced-motion: reduce". The pulse and entrance stop, the ring appears, and hover
+  colors apply instantly.
   
 ## CSS Architecture
 
