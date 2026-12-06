@@ -1,0 +1,297 @@
+:root {
+  --bg: #eef2f7;
+  --surface: #ffffff;
+  --ink: #14213d;
+  --muted: #53607a;
+  --line: #cbd5e3;
+  --accent: #0a8f8f;
+  --hot: #e0457b;
+  --sub: #8a96ad;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1626;
+    --surface: #16213a;
+    --ink: #e8eefb;
+    --muted: #9fb0cf;
+    --line: #2c3b5c;
+    --accent: #3fd0c9;
+    --hot: #ff6b9a;
+    --sub: #6b7a99;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1626;
+  --surface: #16213a;
+  --ink: #e8eefb;
+  --muted: #9fb0cf;
+  --line: #2c3b5c;
+  --accent: #3fd0c9;
+  --hot: #ff6b9a;
+  --sub: #6b7a99;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family:
+    "Bricolage Grotesque",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  line-height: 1.55;
+}
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 28px 18px 64px;
+}
+h1 {
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  line-height: 1.05;
+  font-weight: 800;
+  margin: 0 0 10px;
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-size: 1.35rem;
+  margin: 0 0 6px;
+  font-weight: 600;
+}
+p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  max-width: 68ch;
+}
+.hero {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.hero svg {
+  width: 150px;
+  flex: none;
+}
+section {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+.stage {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  margin: 12px 0;
+}
+figure {
+  margin: 0;
+  flex: 1 1 220px;
+  text-align: center;
+}
+figcaption {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 6px;
+}
+svg.demo {
+  width: 100%;
+  max-height: 150px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+button,
+label.chip {
+  font: inherit;
+  font-size: 0.9rem;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+button:hover {
+  background: var(--ink);
+  color: var(--surface);
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+pre {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 12px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.82rem;
+  margin: 10px 0 0;
+  color: var(--ink);
+}
+.row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+output {
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* 1. draw-on */
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.draw {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 2. transform-box */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.sq {
+  fill: var(--hot);
+  transform-origin: center;
+  animation: spin 2s linear infinite;
+}
+.sq.fixed {
+  transform-box: fill-box;
+}
+.paused .sq,
+.paused .spin,
+.paused .pulse {
+  animation-play-state: paused;
+}
+
+/* 3. transitions */
+.t {
+  transition:
+    fill 250ms ease-out,
+    opacity 250ms ease-out;
+}
+.c1 {
+  fill: var(--sub);
+}
+svg:hover .c1,
+.c1:hover {
+  fill: var(--accent);
+}
+.c2 {
+  fill: none;
+  stroke: var(--hot);
+  stroke-width: 3;
+}
+.c2:hover {
+  fill: var(--hot);
+}
+.c3 {
+  fill: var(--hot);
+  opacity: 0;
+}
+.c3:hover {
+  opacity: 1;
+}
+.c3o {
+  fill: none;
+  stroke: var(--hot);
+  stroke-width: 3;
+}
+.cbtn {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--sub);
+  transition: color 250ms ease-out;
+  background: none;
+  border: 1px solid var(--line);
+}
+.cbtn:hover {
+  color: var(--accent);
+  background: none;
+}
+.cbtn svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+/* 4. loops */
+@keyframes pulse {
+  from {
+    transform: scale(0.6);
+    opacity: 0.5;
+  }
+  to {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+.spin {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 60 200;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 0.8s linear infinite;
+}
+.pulse {
+  fill: var(--hot);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse 1.2s ease-in-out infinite alternate;
+}
+.reduced .spin,
+.reduced .pulse {
+  animation: none;
+}
+.check {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+}
+.check.go {
+  animation: draw 1s ease-out forwards;
+}
+.check.go.noforwards {
+  animation-fill-mode: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin,
+  .pulse {
+    animation: none;
+  }
+}
