@@ -22,7 +22,7 @@ every push to main.
 - [Responsive Card Grid](unit-4/grid-layouts/cards.html) (also my `display: contents` choose topic)
 - [Container Queries](unit-4/advanced/container-demo.html)
 - [Sticky Positioning](unit-4/advanced/sticky-demo.html)
-- [Resume and Print Stylesheet](resume.html)
+- [Resume and Print Stylesheet](resume.html) (also my accessible SVG icon system)
 - [Contact Form](contact.html)
 - [Interpolate Size](unit-5/interpolate-size/interpolate-size.html) (my `interpolate-size` choose topic)
 - [Animation Choreography](choose-topics/choreography/index.html) (my animation choreography and custom easing choose topic)
@@ -130,6 +130,7 @@ Portfolio/
 │   ├── components/
 │   │   ├── card.css          # Homepage link cards (scoped under .card-group)
 │   │   ├── effects.css       # Unit 3 visual effects (scoped under .effects-page)
+│   │   ├── icons.css         # Sizing and alignment for the inline SVG icons
 │   │   └── theme-toggle.css  # Light / system / dark theme toggle
 │   ├── layout/
 │   │   └── primary.css       # Page skeleton: top bar, header, card grid, footer
@@ -171,7 +172,7 @@ Portfolio/
 │   └── motion/               # Unit 6 assignment: transitions, keyframes, reduced motion
 │       ├── index.html        # Activity dashboard (provided markup, unmodified)
 │       └── motion.css        # All motion CSS for the page
-├── resume.html               # Resume page (prints cleanly to PDF)
+├── resume.html               # Resume page (prints cleanly to PDF, inline SVG icon sprite)
 ├── contact.html              # Contact form page (stub, does not submit)
 ├── index.html                # Homepage
 ├── package.json              # Build script and dev dependency
@@ -362,7 +363,49 @@ and to its own `motion.css` for every motion rule. The HTML is the provided mark
 - **Testing:** verified in Chrome DevTools, Rendering panel, with "Emulate CSS media feature
   prefers-reduced-motion: reduce". The pulse and entrance stop, the ring appears, and hover
   colors apply instantly.
-  
+
+## Unit 7: Accessible SVG Icon System
+
+The icons live on the resume page (`resume.html`), where the contact list already had
+rows that fit them. The page structure did not change; each icon was added inside an
+existing link.
+
+- **Sprite:** a hidden `<svg>` is the first element inside `<body>`. It holds one
+  `<symbol>` per icon, each with a kebab-case ID, `viewBox="0 0 24 24"`, and only the inner
+  paths copied from Lucide. The sprite has `style="display: none;"` and `aria-hidden="true"`.
+- **Using an icon:** each icon is a wrapper `<svg class="icon">` containing
+  `<use href="#icon-name">`. The stroke attributes (`fill="none"`, `stroke="currentColor"`,
+  `stroke-width="2"`, round caps and joins) are on the wrapper, because the symbol content
+  does not inherit them from CSS alone.
+- **Styling:** `css/components/icons.css` is imported in `main.css` in the components layer.
+  `.icon` is `1em` square with `vertical-align: -0.125em` and `flex-shrink: 0`. Color
+  comes from `currentColor`, so each icon follows its link's `color` and changes with the
+  light, system, and dark themes. No color is set in the icon file.
+
+| Icon | Symbol ID | Lucide icon | Where it is used | Accessibility pattern |
+| --- | --- | --- | --- | --- |
+| Mail | `icon-mail` | `mail` | Email link | Beside visible text |
+| Phone | `icon-phone` | `phone` | Phone link | Beside visible text |
+| LinkedIn | `icon-linkedin` | `handshake` | LinkedIn link | Beside visible text |
+| GitHub | `icon-github` | `graduation-cap` | GitHub link | Beside visible text |
+| Globe | `icon-globe` | `globe` | Portfolio site link | Icon-only link |
+
+**Accessibility patterns (two distinct ones):**
+
+- **Beside visible text:** the wrapper `<svg>` has `aria-hidden="true"` and
+  `focusable="false"`. The link text is the accessible name, so the icon is decoration.
+- **Icon-only link:** the globe link has no visible text, so `aria-label="Portfolio site"`
+  is on the `<a>`, and the wrapper `<svg>` is `aria-hidden="true"` and `focusable="false"`.
+  The label is on the interactive element, not on the icon.
+
+**Notes:**
+
+- Lucide has no brand logos, so the graduation cap stands in for GitHub and the handshake
+  for LinkedIn. Both keep their visible text so the meaning does not depend on the shape.
+- Contrast was checked in Chrome DevTools, Rendering panel, with "Emulate CSS media
+  feature prefers-color-scheme" set to light and dark, and with the site's own Light,
+  System, and Dark options.
+
 ## CSS Architecture
 
 The CSS follows a layered, token-first architecture. `css/main.css` is the single
@@ -380,7 +423,7 @@ override components without `!important`.
 | `tokens` | `css/tokens/` | Custom properties for every design decision |
 | `base` | `css/base/` | The reset and bare HTML element styles |
 | `layout` | `css/layout/` | Page structure and composition |
-| `components` | `css/components/` | Styled UI pieces such as cards, effects, and the theme toggle |
+| `components` | `css/components/` | Styled UI pieces such as cards, effects, icons, and the theme toggle |
 | `utilities` | `css/utilities/` | Small helper classes |
 
 **Token-first:** colors live in `tokens/colors.css`, and everything else (spacing,

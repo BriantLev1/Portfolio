@@ -1,0 +1,24 @@
+.icon {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    flex-shrink: 0;
+}
+
+/* Icon beside text: keep them aligned with a little space */
+.resume-contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+}
+
+/* Icon-only link: larger icon and a comfortable click target */
+.icon-link {
+    padding: 0.25em;
+}
+
+.icon-link .icon {
+    width: 1.5em;
+    height: 1.5em;
+}

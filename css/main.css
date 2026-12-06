@@ -15,6 +15,7 @@
 /* Components
    Add an @import line here each time a new file is created in components/. */
 @import url('components/theme-toggle.css') layer(components);
+@import url("components/icons.css");
 
 @import url('components/card.css') layer(components);
 @import url('components/effects.css') layer(components);
