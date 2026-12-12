@@ -1,0 +1,239 @@
+/* ========================================
+   BYU-Idaho landing page (student coursework)
+   Link AFTER css/main.css so these rules win:
+     <script src="../../js/theme-preference.js"></script>
+     <link rel="stylesheet" href="../../css/main.css">
+     <link rel="stylesheet" href="landing.css">
+
+   Light and dark values use light-dark(). Your portfolio's
+   colors.css sets color-scheme on <html> from the theme menu,
+   so these follow the same light / system / dark choice.
+   ======================================== */
+
+:root {
+  /* Official core palette: byui.edu/branding/color-guide */
+  --color-blue: #006eb6;
+  --color-black: #000000;
+  --color-white: #ffffff;
+  /* Official accents, used sparingly */
+  --color-navy: #214491;
+  --color-sky: #a0d4ed;
+  --color-gray: #949598;
+
+  /* Theme-aware colors: light value first, dark value second */
+  --surface: light-dark(#ffffff, #121416);
+  --surface-raised: light-dark(#ffffff, #1c2025);
+  --text: light-dark(#000000, #f2f2f2);
+  --link: light-dark(#006eb6, #7cc4f2);
+  --band-blue: light-dark(#006eb6, #214491);
+  --button-hover: light-dark(#000000, #214491);
+  --logo-bg: light-dark(transparent, #ffffff);
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+
+  --font-body: "Source Sans 3", Arial, sans-serif;            /* stands in for Acumin */
+  --font-display: var(--font-body);
+  --font-serif: "Source Serif 4", "Times New Roman", serif; /* stands in for Minion */
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
+  --text-hero: clamp(2.25rem, 1rem + 5vw, 4.5rem);
+
+  --radius: 4px;
+  --width-page: 75rem;
+}
+
+/* theme-switch.js sets data-theme on <html>. These unlayered rules beat the
+   layered rules in colors.css, so this page flips even if those don't apply. */
+html[data-theme="light"] { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Your base layer gives body padding; this page runs edge to edge */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--surface);
+  overflow-wrap: break-word;
+}
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0 0 var(--space-2); }
+h1 { font-size: var(--text-hero); }
+h2 { font-size: var(--text-xl); }
+h3 { font-size: var(--text-lg); }
+p { margin: 0 0 var(--space-2); }
+ul { list-style: none; margin: 0; padding: 0; }
+a { color: var(--link); }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+address { font-style: normal; }
+
+.wrap { width: min(100% - 2 * var(--space-2), var(--width-page)); margin-inline: auto; }
+.band { padding-block: var(--space-5); }
+.band--blue { background: var(--band-blue); color: var(--color-white); }
+.band + .band { border-top: 1px solid var(--color-gray); }
+section[id], footer[id] { scroll-margin-top: var(--space-2); }
+
+/* Header: stacked on phones, one row on wide screens */
+.site-header { background: var(--surface-raised); border-bottom: 1px solid var(--color-gray); }
+.utility { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: var(--space-3);
+  padding: var(--space-1) var(--space-2); background: var(--color-black); font-size: var(--text-sm); }
+.utility a { color: var(--color-white); text-decoration: none; }
+.utility .home-link { margin-right: auto; font-weight: 700; }
+.utility :focus-visible { outline-color: var(--color-white); }
+
+/* Dark mode switch (works with js/theme-switch.js) */
+.theme-switch label { position: relative; display: inline-flex; align-items: center; gap: var(--space-1);
+  color: var(--color-white); cursor: pointer; }
+.theme-switch__input { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; margin: 0;
+  opacity: 0; cursor: pointer; }
+.theme-switch__track { position: relative; inline-size: 2.75rem; block-size: 1.5rem; border-radius: 999px;
+  background: #6b6f75; border: 1px solid var(--color-white); transition: background-color 0.2s ease; }
+.theme-switch__thumb { position: absolute; inset-block-start: 50%; inset-inline-start: 0.2rem;
+  inline-size: 1rem; block-size: 1rem; border-radius: 50%; background: var(--color-white);
+  transform: translateY(-50%); transition: transform 0.2s ease; }
+.theme-switch__input:checked + .theme-switch__track { background: var(--color-blue); }
+.theme-switch__input:checked + .theme-switch__track .theme-switch__thumb { transform: translate(1.2rem, -50%); }
+.theme-switch label:has(.theme-switch__input:focus-visible) .theme-switch__track {
+  outline: 3px solid var(--color-white); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .theme-switch__track, .theme-switch__thumb { transition: none; }
+}
+.masthead { display: grid; grid-template-areas: "mark" "nav" "actions"; justify-items: center;
+  gap: var(--space-1); padding: var(--space-1) var(--space-2); }
+.masthead .logo { grid-area: mark; background: var(--logo-bg); border-radius: var(--radius); }
+.primary-nav { grid-area: nav; }
+.primary-nav ul { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1) var(--space-3); }
+.actions { grid-area: actions; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1); }
+
+.quick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-items: center; }
+.mosaic { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+.news-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); margin-top: var(--space-4); }
+.next { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
+.footer-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+
+@media (min-width: 40rem) {
+  .quick { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Flip the second pair so photos and cards form a checkerboard */
+  .mosaic > :nth-child(3) { order: 4; }
+  .mosaic > :nth-child(4) { order: 3; }
+  .news-row, .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 64rem) {
+  .masthead { grid-template-areas: "mark nav actions"; grid-template-columns: auto 1fr auto; align-items: center;
+    padding-inline: var(--space-3); }
+  .quick { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .split--30-70 { grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); }
+  .split--media { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .mosaic { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mosaic > :nth-child(n) { order: 0; }
+  .footer-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.skip-link { position: absolute; left: var(--space-2); top: -10rem; z-index: 20;
+  background: var(--surface-raised); padding: var(--space-1) var(--space-2); }
+.skip-link:focus { top: var(--space-1); }
+
+/* Logo: 58px tall (minimum 36px), with clear space around it */
+.logo { display: block; margin: 0; padding: var(--space-1); }
+.logo img { display: block; width: 100px; height: 58px; }
+.primary-nav a { display: inline-block; padding-block: var(--space-1); color: var(--text);
+  font-weight: 700; text-decoration: none; border-bottom: 3px solid transparent; }
+.primary-nav a:hover { border-color: var(--color-blue); }
+
+.button { display: inline-block; padding: var(--space-1) var(--space-3); border: 2px solid var(--color-blue);
+  border-radius: var(--radius); background: var(--color-blue); color: var(--color-white);
+  font-weight: 700; text-decoration: none; text-align: center; }
+.button:hover { background: var(--button-hover); border-color: var(--button-hover); }
+.button--outline { background: transparent; border-color: var(--link); color: var(--link); }
+.button--outline:hover { color: var(--color-white); }
+.arrow-link { font-weight: 700; }
+
+/* Photos scale to their column and keep their shape */
+.photo { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.mosaic .photo { height: 100%; object-fit: cover; }
+
+/* Hero video: fills the hero, with a dark overlay so the heading stays readable */
+.hero { position: relative; isolation: isolate; overflow: hidden;
+  display: grid; place-items: center; min-height: 60vh; padding: var(--space-5) var(--space-2);
+  text-align: center; color: var(--color-white); background: var(--color-blue); }
+.hero h1 { max-width: 16ch; margin: 0; }
+.hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.hero::after { content: ""; position: absolute; inset: 0; background: rgb(0 0 0 / 0.45); z-index: -1; }
+.hero__toggle { position: absolute; right: var(--space-2); bottom: var(--space-2); padding: var(--space-1) var(--space-2);
+  font: inherit; font-size: var(--text-sm); color: var(--color-white); background: var(--color-black);
+  border: 1px solid var(--color-white); border-radius: var(--radius); cursor: pointer; }
+.hero :focus-visible { outline-color: var(--color-white); }
+
+.quick a { display: flex; flex-direction: column; align-items: center; gap: var(--space-1);
+  color: var(--text); font-weight: 700; text-align: center; text-decoration: none; }
+.quick__icon { width: 3.75rem; height: 3.75rem; }
+
+.lead { font-family: var(--font-serif); font-size: var(--text-lg); }
+.panel { background: var(--surface-raised); border-top: 4px solid var(--color-blue); padding: var(--space-3); }
+.section-head { margin-bottom: var(--space-4); }
+.section-head--center { text-align: center; }
+
+.stories { display: flex; gap: var(--space-2); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--space-2); }
+.story { flex: 0 0 min(75%, 15rem); scroll-snap-align: start; }
+.story__video { display: block; width: 100%; aspect-ratio: 9 / 14; object-fit: cover; margin-bottom: var(--space-2);
+  background: var(--color-black); border-radius: var(--radius); }
+.story__video.is-started { object-fit: contain; }
+.story__label, .eyebrow { font-size: var(--text-sm); font-weight: 700; text-transform: uppercase;
+  color: var(--link); margin-bottom: var(--space-1); }
+
+.card { display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+  background: var(--surface-raised); color: var(--text); padding: var(--space-3); border-top: 4px solid var(--color-blue); }
+.feature { margin-top: var(--space-3); }
+.news { border-top: 4px solid var(--color-blue); padding-top: var(--space-2); }
+
+.skyline { display: block; width: 100%; height: auto; min-height: 12rem; object-fit: cover; }
+
+.site-footer { background: var(--color-black); color: var(--color-white); border-top: 0.75rem solid var(--color-blue);
+  padding-block: var(--space-4) var(--space-3); }
+.site-footer a { color: var(--color-white); }
+.site-footer :focus-visible { outline-color: var(--color-white); }
+.footer-grid .logo { justify-self: start; align-self: start; padding: 0; }
+.footer-grid .logo img { width: 136px; height: 70px; }
+.site-footer h2 { font-size: var(--text-lg); }
+.legal { margin-top: var(--space-4); font-size: var(--text-sm); }
+
+/* Reminder that this is a class project, always readable in both themes */
+.coursework { margin: 0; padding: var(--space-1) var(--space-2); background: var(--color-sky); color: var(--color-black);
+  font-weight: 700; text-align: center; }
+
+/* Icons (also defined in components/icons.css; fill is the only addition) */
+.icon { width: 1em; height: 1em; fill: currentColor; vertical-align: -0.125em; }
+.search { display: grid; place-items: center; width: 2.75rem; font-size: var(--text-lg); }
+.social { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+.social a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; font-size: var(--text-lg);
+  border: 1px solid var(--color-gray); border-radius: 50%; }
+
+/* ========================================
+   Student stories: rotating spotlight
+   (works with story-rotator.js; the JS adds .stories--live)
+   ======================================== */
+.story-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1);
+  margin-bottom: var(--space-3); }
+.story-controls[hidden] { display: none; }
+.story-controls .button { cursor: pointer; }
+
+.stories--live .story { padding-top: var(--space-1); border-top: 4px solid transparent;
+  transform: scale(0.94); transform-origin: center top;
+  transition: transform 0.5s ease, border-color 0.5s ease; }
+.stories--live .story.is-active { transform: none; border-top-color: var(--link); }
+@media (prefers-reduced-motion: reduce) {
+  .stories--live .story { transition: none; transform: none; }
+}
