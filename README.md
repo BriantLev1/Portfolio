@@ -27,7 +27,7 @@ every push to main.
 - [Interpolate Size](unit-5/interpolate-size/interpolate-size.html) (my `interpolate-size` choose topic)
 - [Animation Choreography](choose-topics/choreography/index.html) (my animation choreography and custom easing choose topic)
 - [Meaningful Motion](unit-6/motion/index.html) (also applies my animation choreography and custom easing choose topic)
-- [BYU-Idaho Landing Page Redesign](https://briantlev1.github.io/Portfolio/unit-7/byui-landing/index.html) (also my light and dark switch)
+- [BYU-Idaho Landing Page Redesign](https://briantlev1.github.io/Portfolio/unit-7/reimagined-home/index.html) (also my light and dark switch)
 
 ## Dark Mode
 
